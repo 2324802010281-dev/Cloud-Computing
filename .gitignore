@@ -1,0 +1,34 @@
+# Secret & environment files (KHONG BAO GIO commit len GitHub)
+.env
+*.env
+!.env.example
+garage.toml
+!garage.toml.example
+config.php
+!config.php.example
+token
+*.token
+*.key
+*.pem
+*id_ed25519*
+*id_rsa*
+*.json
+!*.example.json
+
+# Runtime data, database & backup archives
+db/
+html/
+data/
+meta/
+backups/
+backups-local/
+*.sql
+*.sql.gz
+*.tar.gz
+*.log
+
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/

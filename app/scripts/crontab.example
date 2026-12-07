@@ -1,0 +1,2 @@
+# Chay sao luu tu dong luc 02:30 hang ngay
+30 2 * * * /home/sv2324802010281/scripts/backup-to-data.sh >> /home/sv2324802010281/backup.log 2>&1

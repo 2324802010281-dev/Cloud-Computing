@@ -1,0 +1,17 @@
+# Cau hinh tham khao tuyen dinh tuyen Cloudflare Tunnel (nextcloud-app01)
+# Trong thuc te, tunnel duoc quan ly tap trung (Remotely-managed Tunnel) tren Cloudflare Zero Trust Dashboard
+# va cai dat tren app-2324802010281 bang lenh:
+#   sudo cloudflared service install <CLOUDFLARE_TUNNEL_TOKEN>
+# KHONG dua token that vao kho ma nguon!
+
+tunnel: <CLOUDFLARE_TUNNEL_ID>
+credentials-file: /etc/cloudflared/<CLOUDFLARE_TUNNEL_ID>.json
+
+ingress:
+  - hostname: drive.ngtloc281.id.vn
+    service: http://127.0.0.1:8080
+  - hostname: cloud.ngtloc281.id.vn
+    service: http://127.0.0.1:8080
+  - hostname: status.ngtloc281.id.vn
+    service: http://127.0.0.1:3001
+  - service: http_status:404

@@ -1,0 +1,20 @@
+[DEFAULT]
+bantime  = 15m
+findtime = 10m
+maxretry = 5
+ignoreip = 127.0.0.1/8 ::1
+
+[sshd]
+enabled  = true
+backend  = systemd
+port     = ssh
+maxretry = 3
+
+[nextcloud]
+enabled  = true
+backend  = auto
+port     = 80,443,8080
+filter   = nextcloud
+logpath  = /home/ubuntu/nextcloud/html/data/nextcloud.log
+maxretry = 5
+bantime  = 15m

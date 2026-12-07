@@ -1,0 +1,30 @@
+// Cau hinh mau Access Control List (ACL) tren Tailscale Admin Console
+// Thay cac dia chi email mau bang tai khoan thanh vien thuc te trong nhom.
+{
+  "groups": {
+    "group:admin": ["<admin-1@example.com>"],
+    "group:operator": ["<operator-1@example.com>"],
+    "group:viewer": ["<viewer-1@example.com>"],
+    "group:drive-users": ["<admin-1@example.com>"]
+  },
+  "tagOwners": {
+    "tag:app": ["group:admin"],
+    "tag:storage": ["group:admin"],
+    "tag:mgmt": ["group:admin"]
+  },
+  "acls": [
+    // Quan tri Hyper-V/WAC tren may MGMT
+    { "action": "accept", "src": ["group:admin"], "dst": ["tag:mgmt:443,3389"] },
+    { "action": "accept", "src": ["group:operator", "group:viewer"], "dst": ["tag:mgmt:443"] },
+
+    // Truy cap noi bo Nextcloud qua Tailscale Serve (neu can)
+    { "action": "accept", "src": ["group:drive-users"], "dst": ["tag:app:443"] },
+
+    // May ung dung ket noi Garage S3
+    { "action": "accept", "src": ["tag:app"], "dst": ["tag:storage:3900"] },
+
+    // Chi nhom quan tri moi duoc SSH (cong 22) vao 2 may ao va truy cap cong S3 quan tri
+    { "action": "accept", "src": ["group:admin"], "dst": ["tag:app:22", "tag:storage:22"] },
+    { "action": "accept", "src": ["group:admin"], "dst": ["tag:storage:3900"] }
+  ]
+}

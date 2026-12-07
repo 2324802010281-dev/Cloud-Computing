@@ -1,0 +1,12 @@
+network:
+  version: 2
+  ethernets:
+    eth0:
+      addresses: [192.168.187.210/24]
+      routes:
+        - to: default
+          via: 192.168.187.2
+      nameservers:
+        addresses: [8.8.8.8, 1.1.1.1]
+    eth1:
+      addresses: [10.10.20.10/24]
